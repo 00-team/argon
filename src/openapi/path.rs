@@ -328,12 +328,11 @@ impl Operation {
 
 #[derive(Debug, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
+#[serde(default)]
 pub struct Response {
     pub description: String,
     /// Map of headers identified by their name. `Content-Type` header will be ignored.
-    #[serde(default)]
     pub headers: IndexMap<String, Header>,
-    #[serde(default)]
     pub content: IndexMap<String, Content>,
     // #[serde(default)]
     // pub links: BTreeMap<String, RefOr<Link>>,
