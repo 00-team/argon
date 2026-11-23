@@ -263,7 +263,7 @@ impl TaggedEnum {
         fn key_prop(obj: &ApiObject) -> Option<String> {
             for (k, ty, _) in obj {
                 let ApiKind::StrEnum(st) = &ty.kind else { continue };
-                assert!(st.len() == 1);
+                assert!(st.len() == 1, "{obj:#?}");
                 return Some(k.clone());
             }
 

@@ -246,12 +246,16 @@ impl Operation {
         }
         assert_eq!(res.content.len(), 1);
         let (ct, cc) = res.content.iter().next().unwrap();
-        if ct == "text/plain" {
-            return ("string".to_string(), "text".to_string());
-        }
-        if ct == "application/octet-stream" {
-            return ("ArrayBuffer".to_string(), "arraybuffer".to_string());
-        }
+        match ct.as_str() {
+            "text/plain" | "text/xml" => {
+                return ("string".to_string(), "text".to_string());
+            }
+
+            "application/octet-stream" => {
+                return ("ArrayBuffer".to_string(), "arraybuffer".to_string());
+            }
+            _ => {}
+        };
         assert_eq!(ct, "application/json");
         let Some(cc) = &cc.schema else { return ("any".to_string(), json_ty) };
 
@@ -377,6 +381,7 @@ impl Def for RequestBody {
                 // println!("{c:#?}");
             }
             "text/plain" => "string".to_string(),
+            "text/xml" => "string".to_string(),
             _ => panic!("unknown request body content: {ct}"),
         }
     }

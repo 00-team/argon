@@ -9,6 +9,7 @@ impl ApiRoute {
         let (outy, fetch_res) = match &self.response_body {
             Some(ab) => match ab.content_type.as_str() {
                 "text/plain" => ("string".to_string(), "await r.text()"),
+                "text/xml" => ("string".to_string(), "await r.text()"),
                 "application/octet-stream" => {
                     ("ArrayBuffer".to_string(), "await r.arrayBuffer()")
                 }

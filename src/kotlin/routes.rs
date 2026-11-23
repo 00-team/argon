@@ -141,6 +141,9 @@ impl KotlinApi {
                     "text/plain" => {
                         push!(s, "String");
                     }
+                    "text/xml" => {
+                        push!(s, "String");
+                    }
                     "application/json" | "application/x-binjin" => {
                         push!(s, &rsb.api_type.as_ref().unwrap().generate());
                     }
@@ -224,6 +227,9 @@ impl KotlinApi {
             if let Some(rsb) = &kr.response_body {
                 match rsb.content_type.as_str() {
                     "text/plain" => {
+                        push!(s, "rs.body.string()");
+                    }
+                    "text/xml" => {
                         push!(s, "rs.body.string()");
                     }
                     "application/json" => {
