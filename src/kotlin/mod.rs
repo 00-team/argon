@@ -155,6 +155,20 @@ impl KotlinApi {
             // println!("{name}");
             match &it.kind {
                 ApiKind::Combo(co) => {
+                    if co.len() == 1 {
+                        let a = &co[0];
+                        let ApiKind::Object(o) = &a.kind else {
+                            unreachable!()
+                        };
+                        let kob = KotlinObject::from_fields(
+                            name.clone(),
+                            &o,
+                            it.is_multipart,
+                        );
+                        kapi.objects.insert(kob.name.clone(), kob);
+                        continue;
+                    }
+
                     assert!(co.len() == 2, "{name}");
 
                     let (a, b) = (&co[0], &co[1]);
